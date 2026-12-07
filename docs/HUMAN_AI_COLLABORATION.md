@@ -187,7 +187,9 @@ Template backflow may be considered when evidence shows at least one of the foll
 
 ## Recurrence handling
 
-When the Human reports a repeated violation:
+When the Human reports a repeated violation, or the AI identifies evidence of a recurring guardrail failure or a repeated unnecessary Human intervention with the same root cause:
+
+Apply the existing recurrence process below when a guardrail gap is supported by evidence. Isolated environment failures, permission limitations, and actual implementation defects follow the existing handling rules; do not add a guardrail without reproducible, reusable evidence (see GR-009).
 
 1. identify the violated GR-ID
 2. identify why the STOP gate failed
