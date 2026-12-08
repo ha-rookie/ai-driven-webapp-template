@@ -100,7 +100,7 @@ Templateから作成した新規Repositoryでは、個別Featureへ入る前に 
 9. `docs/CONVERGENCE_GATE.md` に従いDevelopment Convergenceを確認する
 10. Development Convergenceが成立した対象head SHAについてHuman Review / Merge approvalを得る
 11. 人間承認前にmainへマージしない
-12. Merge後にProductionと主要回帰を確認する
+12. Merge後は既存の必須main CIを確認し、Productionと主要回帰は `docs/GIT_WORKFLOW.md` のRelease条件・Impactに応じて確認する
 13. Production Releaseがある場合はRelease Convergenceを確認する
 14. 設計・仕様・運用が変わった場合はNotion最終設計をmainへ同期する。設計変更なしならIssue / PRへ更新不要を記録する
 
