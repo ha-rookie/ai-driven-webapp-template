@@ -49,7 +49,7 @@ Project modeへ入ったら、以下のProject固有文書にCHANGE-MEが残っ�
 2. `Project Bootstrap` Issue Templateで初期Change Contractを作る
 3. AIがRepository / main / Template由来文書をRead-onlyで確認
 4. Issue専用Branchを作成
-5. Humanが示した目的・対象・制約をもとにCore DesignをProject固有化
+5. Humanが示した目的・対象・制約をもとにCore DesignをProject固有化（AGENTS.mdのPurpose / Proportional Designを適用し、既存Overview/Requirements/NFR/Change Contractに判断に必要な差分だけ反映）
 6. 未確認の外部仕様・Data・Security要件は一次情報確認またはTBDとして残す
 7. Repository validationでBootstrap / Project状態を確認
 8. Human Review

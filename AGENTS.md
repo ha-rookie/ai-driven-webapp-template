@@ -126,14 +126,15 @@ AIによる変更は、調査・契約・変更・検証の境界を分ける。
 - **Scope Lock**: 変更前にGoal、In Scope / Out of Scope、Planned Files、Validation、Stop Conditionsを確認し、合意した範囲を固定する
 - **Read-only First**: 変更前にmain、Issue、関連設計書、関連test / workflow、該当するScoped Instruction、外部制約を読み、現状を確認する
 - **Pre-flight**: 変更対象・依存関係・Risk Level・実行可能な検証を先に整理する
+- **Purpose / Proportional Design**: Bootstrap・設計選択・仕様変更時、既存のGoal/Requirements/NFR/Impact/Change Contractで、利用者・頻度・環境・データ重要度・許容損失・障害の実害/発生可能性/復旧容易性・事前防止と事後修復の費用・本人操作を必要な範囲で比較する。本人操作、専用機能、強い統制が必要になった時は、自ら選んだ方式の前提を再検討し、工程の不要化、既存機能/サービス/許可済みAI接続の再利用、必要最小実装、本人固有操作の順で合理性を比較する。明示された欠損許容と可逆性のある低重要度の本人専用用途は早期実用・正常時自動/例外通知・AIによる許可範囲内の修復を優先し、後から追加可能な機能は先送りできる。財務・健康・重要記録・業務/複数利用者は個別リスクに応じる。認証/認可・秘密・プライバシー・無断課金・不可逆損失・対象外データの保護、既存承認境界は維持する。GR-007/008/009に従い能力・権限を区別し、関連する既知の再発事例を再利用。現行契約の変更は既存手順で判断し、無断で要件や保護を削らない。新規Gate/台帳や全Issueへの転記は不要。
 - **Discovery / Modification separation**: 調査中に見つけた別問題を、そのまま同じ変更へ混ぜない
 - **Unexpected File Change Stop**: Planned Files外の変更が必要になったら停止し、理由と影響をHumanへ報告する
 - **No Opportunistic Fix**: ついで修正をしない。別問題はIssue候補として分離する
 - **Minimum Necessary Diff**: 目的達成に必要な最小差分を優先する
 - **Instruction Boundary**: 「続けて」は現在合意済み工程の継続であり、Scope拡張・破壊的操作・Merge・Production releaseの承認ではない
 - **Approval Boundary**: Human承認が必要な工程は、明示承認前に越えない。Human GateはDesign判断、実機確認、Binary Upload、重要なMerge、Production/Publicの重要操作、破壊的操作、Risk上昇、Scope拡張などに限定し、単なる工程境界と区別する
-- **Evidence Before Claim**: 実行していないCI / Preview / Deploy / smokeを成功・確認済みとして扱わない
-- **Convergence Before Completion Claim**: 実装済み・test成功・Deploy成功だけで完了を宣言せず、該当するDevelopment / Release Convergenceを確認する
+- **Evidence Before Claim**: 実行していないCI / Preview / Deploy / smokeを成功・確認済みとして扱わない。依頼・承認・チャットのAction定型文、本人の明示実施報告、実行証跡、結果確認を区別する。本人報告は既存受入契約が認める範囲の証跡として扱い、独立確認と混同しない。未実施・不明を成功にせず、未実施と確認できた操作の実行IDや再操作を本人に求めない。
+- **Convergence Before Completion Claim**: 実装済み・test成功・Deploy成功だけで完了を宣言せず、該当するDevelopment / Release Convergenceを確認する。設計選択・仕様変更・実用可否/完成判定では、関連する親要求・当初受入条件と既存設計/実装/直接証跡を照合し、計画から漏れた要求、初回から日常/例外・復旧までの動作、変更対象外の既存機能、実利用量/上限、利用者に見える状態を必要範囲で反証する。方式に不適合があれば前提から再検討。採用・明示変更・未対応、条件外・未確認・失敗・成功を区別し、不足は残しながら独立した許可済み工程を継続する。単一CI確認や変更と無関係な全履歴照合、新規確認工程は不要。
 - **Derived Status Boundary**: Workflow Statusはread-only Navigation Hintとして扱い、`authoritative: false` を維持する。Statusだけで現在地・Merge可否・Release完了を確定せず、直接Evidenceと不一致なら再生成または破棄する
 - **Risk Level**: Low / Medium / Highを作業前に判定し、Riskに応じて必要なGateと証跡量を変える。Highはrollback・停止条件・Human確認点を明記する
 - **Impact Flags**: Runtime / UI / Mobile・Sensor / Asset / Security・Secret・Infra / Public Repository / Design・Operation Meaning をYes/No判定し、Preview・実機・Production・Notion同期等を条件適用する
