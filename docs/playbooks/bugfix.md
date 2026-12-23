@@ -28,7 +28,7 @@
 1. Read-onlyで症状、再現条件、期待動作、直近変更を確認する
 2. 「仕様どおりだが期待と違う」のか「仕様から逸脱したdefect」なのかを分ける
 3. 原因仮説を立て、Evidenceで確認する。推測だけで修正へ入らない
-4. 仕様変更が必要ならBugfixとして押し込まず、必要なDesign / Requirement変更を明示する
+4. 仕様変更が必要、同一利用シナリオの障害再発、復旧不能、関連機能不整合、本人操作/維持コストの増大など方式の不適合を示す証拠がある場合は、局所修正を重ねず design-change.md / Design Management の既存設計判断に戻り、方式不要化・代替・既存資産を比較する。単発の確定defectは既存最小修正を継続し、Scope/Risk/承認は維持する。
 5. Issue番号を含む専用Branchを作る
 6. 可能なら失敗を再現するtest / validationを先に固定する
 7. Planned Files内で原因に対するMinimum Necessary Fixを行う

@@ -173,15 +173,15 @@ Google Driveへ設計本文のコピーを作り、GitHubと二重管理しな�
 
 設計レビューでは最低限確認する。
 
-- Requirementとの整合
+- Requirementとの整合（主要利用シナリオ・成功条件から逆算し、採用方式の不成立条件とより簡単な代替案を反証する）
 - 変更範囲と非対象
 - System / App / Repository責務の混在がない
 - Production / Preview分離
 - Security / privacy
-- Failure / fallback
+- Failure / fallback（初回・日常・再起動・失敗・復旧と関連機能への影響を該当範囲で照合し、通常時の不要操作を増やさない）
 - Mobile / accessibility
-- Data source / freshness
-- Testability
+- Data source / freshness（データ変更時は利用単位と粒度・正本・識別子・更新/読取経路・既存データ整合・増分/容量を比較し、不要な集約・分割・固定上限を前提にしない）
+- Testability（方式の成立を左右する未確認の外部仕様/実行環境/権限は、既存証跡または許可済みの最小PoCで先に反証する。成立しない/検証不能ならTBD・代替案・既存Stop Conditionを判断し、合成の成功を実経路/実用の受入にしない）
 - Rollback
 - TBDを勝手に確定していない
 - 重複する正本を作っていない
