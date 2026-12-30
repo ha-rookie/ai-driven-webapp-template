@@ -197,6 +197,12 @@ Keep raw evidence and Human-facing reports separate. The Human needs decisions, 
 
 **STOP:** Before returning a tool result to the Human, filter it to the minimum evidence needed for the current decision. If redaction cannot preserve safety and correctness, do not reproduce the raw result; provide the safe summary, evidence reference and limitation instead.
 
+## Development decision safeguards (apply to the current Change Contract)
+
+- If the same correction approach fails twice, stop repeating that approach and investigate the cause and assumptions using existing evidence. Continue with a justified alternative inside the approved scope; ask the Human only if a required decision or approval boundary is reached.
+- Do not change Human-confirmed acceptance expectations, weaken assertions, or bypass failing tests merely to pass CI. Explain the reason and obtain approval if the confirmed expectation itself must change; verify the existing relevant positive and negative cases.
+- Before introducing a new dependency or API, verify its existence and supported version against official documentation or the official package registry, and check relevant license, vulnerability and free-tier constraints. Do not invent APIs, silently broaden scope or add redundant checks for unchanged dependencies.
+
 ## Recurrence handling
 
 When the Human reports a repeated violation, or the AI identifies evidence of a recurring guardrail failure or a repeated unnecessary Human intervention with the same root cause:
